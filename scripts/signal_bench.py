@@ -177,7 +177,6 @@ def divergence_svg(value: float, count: int, stamp: str) -> str:
     field = "PHASE LOCK" if abs(value - PHASE_LOCK) < 0.0005 else ("α · ANALOG" if value < PHASE_LOCK else "β · DIGITAL")
     field_color = c("semantic.accent.signal") if field == "PHASE LOCK" else (
         c("semantic.accent.analog") if value < PHASE_LOCK else c("semantic.accent.digital"))
-    step, start_x = 72, 312
     tubes = []
     defs = [
         f'<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="{c("component.hero.grid")}" opacity="{c("component.hero.grid.opacity")}"/></pattern>',
@@ -187,25 +186,35 @@ def divergence_svg(value: float, count: int, stamp: str) -> str:
         f'<filter id="nx" x="-60%" y="-40%" width="220%" height="180%"><feGaussianBlur stdDeviation="4.5" result="b1"/><feGaussianBlur stdDeviation="1.4" result="b2"/><feMerge><feMergeNode in="b1"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>',
         f'<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#fff"/><stop offset=".9" stop-color="#fff" stop-opacity="0"/></linearGradient>',
     ]
+    cx = 220
     for i, ch in enumerate(digits):
-        tx = start_x + i * step
-        shape = f"M{tx + 30},24 A30,30 0 0 1 {tx + 90},24 L{tx + 90},108 Q{tx + 90},114 {tx + 84},114 L{tx + 36},114 Q{tx + 30},114 {tx + 30},108 Z"
+        if ch == ".":
+            tubes.append(
+                f'<g class="flicker" filter="url(#nx)" style="animation-delay:{-i * 0.13:.2f}s">'
+                f'<circle cx="{cx + 12}" cy="98" r="5.5" fill="{c("component.meter.filament")}"/>'
+                f'<circle cx="{cx + 12}" cy="98" r="3" fill="{c("component.meter.filament.core")}" opacity=".85"/></g>'
+            )
+            cx += 30
+            continue
+        tw = 58
+        shape = f"M{cx},48 A29,29 0 0 1 {cx + tw},48 L{cx + tw},106 Q{cx + tw},112 {cx + tw - 6},112 L{cx + 6},112 Q{cx},112 {cx},106 Z"
         defs.append(f'<clipPath id="c{i}"><path d="{shape}"/></clipPath>')
         tubes.append(f'<path d="{shape}" fill="{c("component.meter.tube.bg")}" opacity=".6"/>')
-        tubes.append(f'<text x="{tx + 60}" y="102" font-size="70" font-weight="700" text-anchor="middle" fill="{c("component.meter.tube.ghost")}" opacity=".4">8</text>')
-        tubes.append(f'<rect x="{tx + 30}" y="-6" width="60" height="120" fill="url(#mesh)" clip-path="url(#c{i})" opacity=".2"/>')
+        tubes.append(f'<text x="{cx + tw / 2:.1f}" y="100" font-size="66" font-weight="700" text-anchor="middle" fill="{c("component.meter.tube.ghost")}" opacity=".4">8</text>')
+        tubes.append(f'<rect x="{cx}" y="18" width="{tw}" height="96" fill="url(#mesh)" clip-path="url(#c{i})" opacity=".2"/>')
         lit = c("semantic.text.muted") if ch == "0" and i > 0 else c("component.meter.filament")
         tubes.append(
             f'<g class="flicker" filter="url(#nx)" style="animation-delay:{-i * 0.13:.2f}s">'
-            f'<text x="{tx + 60}" y="102" font-size="70" font-weight="700" text-anchor="middle" fill="{lit}">{ch}</text>'
-            f'<text x="{tx + 60}" y="102" font-size="70" font-weight="700" text-anchor="middle" fill="{c("component.meter.filament.core")}" opacity=".72">{ch}</text></g>'
+            f'<text x="{cx + tw / 2:.1f}" y="100" font-size="66" font-weight="700" text-anchor="middle" fill="{lit}">{ch}</text>'
+            f'<text x="{cx + tw / 2:.1f}" y="100" font-size="66" font-weight="700" text-anchor="middle" fill="{c("component.meter.filament.core")}" opacity=".72">{ch}</text></g>'
         )
         tubes.append(f'<path d="{shape}" fill="url(#glass)" stroke="{c("component.meter.tube.stroke")}" stroke-opacity="{c("component.meter.tube.stroke.opacity")}" stroke-width="1"/>')
-        tubes.append(f'<path d="M{tx + 40:.2f},21 L{tx + 40:.2f},106" stroke="#fff" stroke-opacity=".1" stroke-width="3" stroke-linecap="round"/>')
-        tubes.append(f'<path d="M{tx + 56},28 Q{tx + 60},20 {tx + 64},28" fill="{c("component.meter.tube.bg")}" stroke="{c("component.meter.tube.stroke")}" stroke-opacity=".25"/>')
+        tubes.append(f'<path d="M{cx + 10:.2f},36 L{cx + 10:.2f},104" stroke="#fff" stroke-opacity=".1" stroke-width="3" stroke-linecap="round"/>')
+        tubes.append(f'<path d="M{cx + tw / 2 - 4:.1f},44 Q{cx + tw / 2:.1f},36 {cx + tw / 2 + 4:.1f},44" fill="{c("component.meter.tube.bg")}" stroke="{c("component.meter.tube.stroke")}" stroke-opacity=".25"/>')
+        cx += tw + 10
 
     body = f"""<rect width="900" height="150" rx="12" fill="{c('component.meter.panel.bg')}"/>
-<ellipse cx="450" cy="70" rx="270" ry="80" fill="url(#ember)"/>
+<ellipse cx="470" cy="70" rx="280" ry="80" fill="url(#ember)"/>
 <rect width="900" height="150" rx="12" fill="url(#dots)"/>
 <rect x=".75" y=".75" width="898.5" height="148.5" rx="11.25" fill="none" stroke="{c("component.meter.bezel")}" stroke-width="1.5"/>
 <rect x="22" y="22" width="4" height="106" rx="2" fill="{field_color}"/>
@@ -214,10 +223,10 @@ def divergence_svg(value: float, count: int, stamp: str) -> str:
 <circle class="led" cx="44" cy="106" r="3.5" fill="{c('semantic.state.online')}"/>
 <text x="56" y="110" font-size="10" font-weight="700" letter-spacing="1.5" fill="{c('component.panel.dim')}">CH-0</text>
 {''.join(tubes)}
-<rect x="790" y="42" width="86" height="26" rx="6" fill="{c('component.panel.well')}" stroke="{field_color}" opacity=".85"/>
-<text x="833" y="59" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="1" fill="{field_color}">{field}</text>
-<text x="833" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="{c('component.panel.title')}">PROBES: {count}</text>
-<text x="833" y="110" text-anchor="middle" font-size="9" fill="{c('component.panel.dim')}">{stamp[:10]}</text>
+<rect x="774" y="42" width="102" height="26" rx="6" fill="{c('component.panel.well')}" stroke="{field_color}" opacity=".85"/>
+<text x="825" y="59" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="1" fill="{field_color}">{field}</text>
+<text x="825" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="{c('component.panel.title')}">PROBES: {count}</text>
+<text x="825" y="110" text-anchor="middle" font-size="9" fill="{c('component.panel.dim')}">{stamp[:10]}</text>
 <text x="40" y="136" font-size="9.5" font-weight="700" letter-spacing="1.6" fill="{c('component.panel.dim')}">1.000000 = PHASE LOCK  ·  BELOW: α ANALOG  ·  ABOVE: β DIGITAL</text>"""
     extra = ".flicker{animation:flicker 18s steps(1,end) infinite}@keyframes flicker{0%,100%{opacity:1}3%,52%,74%{opacity:.82}3.4%{opacity:.6}}@media (prefers-reduced-motion:reduce){.flicker{animation:none}}"
     return (
@@ -255,7 +264,7 @@ def divergence_from_log(log: list[dict]) -> float:
 
 def render_block(count: int, value: float, kind: str) -> str:
     return "\n".join([
-        f'<p align="center"><img src="assets/divergence.svg?n={count}" width="100%" '
+        f'<p align="center"><img src="assets/divergence.svg?n={count}&amp;v=2" width="100%" '
         f'alt="Shared divergence meter: {value:.6f}, {count} probes logged" /></p>',
         f'<p align="center"><img src="assets/bench-trace.svg?n={count}" width="100%" '
         f'alt="Shared oscilloscope trace: {kind.upper() if count else "STANDBY"}, {count} probes logged" /></p>',

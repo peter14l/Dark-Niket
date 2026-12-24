@@ -44,7 +44,7 @@
 </p>
 
 <!-- BENCH:START -->
-<p align="center"><img src="assets/divergence.svg?n=0" width="100%" alt="Shared divergence meter: 1.000000, 0 probes logged" /></p>
+<p align="center"><img src="assets/divergence.svg?n=0&amp;v=2" width="100%" alt="Shared divergence meter: 1.000000, 0 probes logged" /></p>
 <p align="center"><img src="assets/bench-trace.svg?n=0" width="100%" alt="Shared oscilloscope trace: STANDBY, 0 probes logged" /></p>
 <!-- BENCH:END -->
 
