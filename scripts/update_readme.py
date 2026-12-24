@@ -5,6 +5,8 @@ Updates three marker-delimited blocks:
   REPOS    - the 5 most recently pushed public repositories
   LANGS    - language distribution across public repositories
 """
+from __future__ import annotations
+
 import collections
 import html
 import json
@@ -14,8 +16,11 @@ import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
+from pathlib import Path
 
-USER = "Dark-Niket"
+ROOT = Path(__file__).resolve().parent.parent
+USER = os.getenv("GITHUB_REPOSITORY", "Dark-Niket/Dark-Niket").split("/")[0] or "Dark-Niket"
+README = ROOT / "README.md"
 REPO_LIMIT = 5
 EXCLUDE = {USER}  # profile README repo
 MARKERS = ("CAPTURE", "REPOS", "LANGS")
@@ -29,6 +34,12 @@ def api(url: str):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
                 return json.load(r)
+        except urllib.error.HTTPError as exc:
+            if exc.code in (401, 403, 404):
+                raise SystemExit(f"GitHub API returned {exc.code}: {exc.reason}") from exc
+            if attempt == 2:
+                raise
+            time.sleep(2 * (attempt + 1))
         except (urllib.error.URLError, TimeoutError):
             if attempt == 2:
                 raise
@@ -96,10 +107,8 @@ def repo_table(repos, now):
             f"| {r.get('language') or '—'} | {r.get('stargazers_count', 0)} "
             f"| {pushed[:10] or '—'} <sub>({age(pushed, now)})</sub> |"
         )
-    while len(latest) < REPO_LIMIT:
-        ch = len(latest) + 1
+    for ch in range(len(latest) + 1, REPO_LIMIT + 1):
         rows.append(f"| CH{ch} | *channel idle* | — | — | — | — |")
-        latest.append(None)
     return "\n".join(rows)
 
 
@@ -125,13 +134,19 @@ def replace(doc, tag, body):
 def main():
     repos = fetch_repos()
     now = datetime.now(timezone.utc)
-    with open("README.md", encoding="utf-8") as f:
-        doc = f.read()
-    doc = replace(doc, "CAPTURE", capture_summary(repos, now))
-    doc = replace(doc, "REPOS", repo_table(repos, now))
-    doc = replace(doc, "LANGS", spectrum(repos))
-    with open("README.md", "w", encoding="utf-8") as f:
-        f.write(doc)
+    doc = README.read_text(encoding="utf-8")
+    updated = doc
+    for tag, body in (
+        ("CAPTURE", capture_summary(repos, now)),
+        ("REPOS", repo_table(repos, now)),
+        ("LANGS", spectrum(repos)),
+    ):
+        updated = replace(updated, tag, body)
+    if updated != doc:
+        README.write_text(updated, encoding="utf-8")
+        print("README refreshed.")
+    else:
+        print("README already current.")
     print(f"Refreshed {len(repos)} repos; top {REPO_LIMIT}: "
           + ", ".join(r["name"] for r in sorted(repos, key=lambda r: r.get("pushed_at") or "", reverse=True)[:REPO_LIMIT]))
 

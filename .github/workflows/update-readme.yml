@@ -9,7 +9,10 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/update_readme.py"
+      - "scripts/*.py"
+      - "design/tokens.json"
+      - "assets/*.svg"
+      - "README.md"
       - ".github/workflows/update-readme.yml"
 
 permissions:
@@ -17,7 +20,7 @@ permissions:
 
 concurrency:
   group: refresh-profile
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   refresh:
@@ -27,18 +30,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Verify README, SVGs and design tokens
+        run: python3 scripts/verify.py
       - name: Read the GitHub API and redraw live sections
-        run: python scripts/update_readme.py
+        run: python3 scripts/update_readme.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet; then
+          git add README.md assets/bench-trace.svg assets/divergence.svg
+          if git diff --cached --quiet; then
             echo "Telemetry already current."
             exit 0
           fi
-          git commit -am "chore: refresh recent captures [skip ci]"
-          git pull --rebase origin main
-          git push
+          git commit -m "chore: refresh recent captures [skip ci]"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push; then
+              exit 0
+            fi
+            sleep $((attempt * 3))
+          done
+          exit 1

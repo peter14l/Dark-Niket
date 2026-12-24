@@ -21,9 +21,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Verify README and SVG assets
+        run: python3 scripts/verify.py
       - id: bench
-        name: Inject probe and redraw trace
-        run: python scripts/signal_bench.py
+        name: Inject probe and redraw trace + divergence meter
+        run: python3 scripts/signal_bench.py
         env:
           BENCH_TITLE: ${{ github.event.issue.title }}
           BENCH_ACTOR: ${{ github.event.issue.user.login }}
@@ -34,13 +36,19 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet; then
+          git add README.md assets/bench-trace.svg assets/divergence.svg
+          if git diff --cached --quiet; then
             echo "No bench changes."
             exit 0
           fi
-          git commit -am "chore: inject bench probe [skip ci]"
-          git pull --rebase origin main
-          git push
+          git commit -m "chore: inject bench probe [skip ci]"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push; then
+              exit 0
+            fi
+            sleep $((attempt * 3))
+          done
+          exit 1
       - name: Reply and close issue
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,6 @@
+# Local tooling and editor state
+.serena/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/

@@ -1,57 +1,62 @@
 <p align="center">
-  <a href="https://github.com/Dark-Niket"><img src="assets/scope.svg" width="100%" alt="Oscilloscope tracing a signal behind the name Niket Basu: electronics, code and physics" /></a>
+  <a href="https://github.com/Dark-Niket"><img src="assets/hero.svg" width="100%" alt="PhaseLock divergence meter above the name Niket Basu: electronics, code and physics" /></a>
 </p>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/niket-basu-b45926314/"><img src="https://img.shields.io/badge/LinkedIn-Niket%20Basu-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
   <a href="mailto:basuniket@gmail.com"><img src="https://img.shields.io/badge/Gmail-basuniket@gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail" /></a>
-  <a href="https://github.com/Dark-Niket?tab=repositories"><img src="https://img.shields.io/badge/GitHub-public%20repos-39FF88?style=for-the-badge&logo=github&logoColor=07110D&labelColor=0A1A13" alt="GitHub repositories" /></a>
+  <a href="https://github.com/Dark-Niket?tab=repositories"><img src="https://img.shields.io/badge/GitHub-public%20repos-39FF88?style=for-the-badge&logo=github&logoColor=05080F&labelColor=0B1220" alt="GitHub repositories" /></a>
+  <a href="DESIGN.md"><img src="https://img.shields.io/badge/Design-System%20v1.0-FF9B42?style=for-the-badge&logo=figma&logoColor=05080F&labelColor=0B1220" alt="PhaseLock design system" /></a>
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=14&duration=4200&pause=1000&color=39FF88&center=true&vCenter=true&width=820&lines=Measure%20first.%20Guess%20later.;Simplicity%20is%20prerequisite%20for%20reliability.%20-%20Edsger%20W.%20Dijkstra;The%20best%20way%20to%20predict%20the%20future%20is%20to%20invent%20it.%20-%20Alan%20Kay;There%20is%20no%20place%20like%20127.0.0.1;while%20%28alive%29%20%7B%20learn%28%29%3B%20build%28%29%3B%20debug%28%29%3B%20%7D%20-%20Niket%20Basu" alt="Rotating engineering notes and quotes" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=14&duration=4200&pause=1000&color=39FF88&center=true&vCenter=true&width=840&lines=Measure%20first.%20Guess%20later.;Simplicity%20is%20prerequisite%20for%20reliability.%20-%20Edsger%20W.%20Dijkstra;The%20best%20way%20to%20predict%20the%20future%20is%20to%20invent%20it.%20-%20Alan%20Kay;There%20is%20no%20place%20like%20127.0.0.1;while%20%28alive%29%20%7B%20measure%28%29%3B%20build%28%29%3B%20debug%28%29%3B%20%7D%20-%20Niket%20Basu" alt="Rotating engineering notes and quotes" />
 </p>
 
 <p align="center">
-  <a href="#datasheet-nb-ece"><img src="assets/nav_datasheet.svg" height="46" alt="01 Datasheet" /></a>
-  <a href="#signal-bench"><img src="assets/nav_bench.svg" height="46" alt="02 Signal Bench" /></a>
-  <a href="#recent-captures"><img src="assets/nav_captures.svg" height="46" alt="03 Captures" /></a>
+  <a href="#01-operator-dossier"><img src="assets/nav_01.svg" height="46" alt="01 Dossier" /></a>
+  <a href="#02-signal-bench"><img src="assets/nav_02.svg" height="46" alt="02 Signal Bench" /></a>
+  <a href="#03-signal-channels"><img src="assets/nav_03.svg" height="46" alt="03 Channels" /></a>
   <br />
-  <a href="#build-schematic"><img src="assets/nav_schematic.svg" height="46" alt="04 Schematic" /></a>
-  <a href="#debug-lab"><img src="assets/nav_debug.svg" height="46" alt="05 Debug Lab" /></a>
-  <a href="#telemetry"><img src="assets/nav_telemetry.svg" height="46" alt="06 Telemetry" /></a>
+  <a href="#04-build-schematic"><img src="assets/nav_04.svg" height="46" alt="04 Schematic" /></a>
+  <a href="#05-debug-lab"><img src="assets/nav_05.svg" height="46" alt="05 Debug Lab" /></a>
+  <a href="#06-telemetry"><img src="assets/nav_06.svg" height="46" alt="06 Telemetry" /></a>
 </p>
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
-## Datasheet: NB-ECE
+## 01 Operator Dossier
 
-> A general-purpose student that converts curiosity into working code.
+> *A general-purpose student that converts curiosity into working code.*
 
-| Parameter | Value |
-|:--|:--|
-| **Part number** | NB-ECE · Niket Basu |
-| **Package** | B.Tech, Electronics and Communication Engineering, SXUK |
-| **Inputs** | Electronics · Physics · Mathematics · Computer Science |
-| **Outputs** | Apps, web prototypes, C and Python programs |
-| **Cooling system** | Football and music |
-| **Clock source** | Curiosity, overclocked by deadlines |
-| **Known behaviour** | Illogical thinking is more certain than the 2nd law of thermodynamics |
+<p align="center"><img src="assets/status.svg" width="100%" alt="Operator dossier of Niket Basu, NB-ECE: B.Tech ECE at SXUK, inputs, outputs, cooling and clock source" /></p>
 
-<p align="center"><img src="assets/pinout.svg" width="100%" alt="DIP-8 pinout of NB-ECE: VCC curiosity, CLK deadlines, DATA code, ADC music, RX feedback, TX ideas, GPIO football, GND sleep" /></p>
+**Lab log.** Two attractor fields run through the same worldline: analogue circuits and physics on one rail, software and systems on the other. I build at the intersection — reading the datasheet before reaching for the soldering iron, and measuring the rail before blaming the firmware.
 
-## Signal Bench
+- **Observing now:** cross-platform apps (Dart / Flutter + Supabase), offline-first TypeScript prototypes, and C / Python systems work
+- **Attractor α · analog:** electronics, signal chains, power rails, physics, lab instruments
+- **Attractor β · digital:** C, Python, TypeScript, Dart, Git, GitHub Actions, web prototypes
+- **Open to:** collaborative builds, hackathons, open-source tooling and applied problem solving
+- **Signal:** [basuniket@gmail.com](mailto:basuniket@gmail.com) · [LinkedIn](https://www.linkedin.com/in/niket-basu-b45926314/)
 
-*A shared oscilloscope, wired to GitHub Issues. Choose a test signal below — GitHub opens a pre-filled issue; hit **Submit new issue**. A GitHub Action plays the lab assistant: it injects your waveform into the trace, logs your probe with your issue number, and closes the issue, usually within a minute.*
+<p align="center"><img src="assets/pinout.svg" width="100%" alt="Animated DIP-8 pinout of NB-ECE: VCC curiosity, CLK deadlines, DATA code, ADC music, GND sleep, GPIO football, TX ideas, RX feedback" /></p>
+
+## 02 Signal Bench
+
+*One worldline, shared by every visitor. The divergence meter reads **1.000000** at phase lock. Pick a test signal below — GitHub opens a pre-filled issue; hit **Submit new issue**. A GitHub Action plays the lab assistant: it injects your waveform, shifts the shared divergence, logs your probe with your issue number and closes the issue, usually within a minute.*
 
 <p align="center">
-  <a href="https://github.com/Dark-Niket/Dark-Niket/issues/new?title=probe%7Csine&body=Press%20%22Submit%20new%20issue%22.%20The%20lab%20assistant%20%28a%20GitHub%20Action%29%20injects%20a%20sine%20probe%20into%20the%20shared%20trace%2C%20logs%20it%2C%20and%20closes%20this%20issue."><img src="assets/btn_sine.svg" height="62" alt="Inject sine probe: linearity" /></a>
-  <a href="https://github.com/Dark-Niket/Dark-Niket/issues/new?title=probe%7Csquare&body=Press%20%22Submit%20new%20issue%22.%20The%20lab%20assistant%20%28a%20GitHub%20Action%29%20injects%20a%20square%20probe%20into%20the%20shared%20trace%2C%20logs%20it%2C%20and%20closes%20this%20issue."><img src="assets/btn_square.svg" height="62" alt="Inject square probe: bandwidth" /></a>
-  <a href="https://github.com/Dark-Niket/Dark-Niket/issues/new?title=probe%7Cpulse&body=Press%20%22Submit%20new%20issue%22.%20The%20lab%20assistant%20%28a%20GitHub%20Action%29%20injects%20a%20pulse%20probe%20into%20the%20shared%20trace%2C%20logs%20it%2C%20and%20closes%20this%20issue."><img src="assets/btn_pulse.svg" height="62" alt="Inject pulse probe: timing" /></a>
-  <a href="https://github.com/Dark-Niket/Dark-Niket/issues/new?title=probe%7Cglitch&body=Press%20%22Submit%20new%20issue%22.%20The%20lab%20assistant%20%28a%20GitHub%20Action%29%20injects%20a%20glitch%20probe%20into%20the%20shared%20trace%2C%20logs%20it%2C%20and%20closes%20this%20issue."><img src="assets/btn_glitch.svg" height="62" alt="Inject glitch probe: noise" /></a>
+  <a href="https://github.com/Dark-Niket/Dark-Niket/issues/new?title=probe%7Csine&body=Press%20%22Submit%20new%20issue%22.%20The%20lab%20assistant%20%28a%20GitHub%20Action%29%20injects%20a%20sine%20probe%20into%20the%20shared%20trace%2C%20shifts%20divergence%20up%2C%20logs%20it%2C%20and%20closes%20this%20issue."><img src="assets/btn_sine.svg" height="64" alt="Inject SINE probe: linearity" /></a>
+  <a href="https://github.com/Dark-Niket/Dark-Niket/issues/new?title=probe%7Csquare&body=Press%20%22Submit%20new%20issue%22.%20The%20lab%20assistant%20%28a%20GitHub%20Action%29%20injects%20a%20square%20probe%20into%20the%20shared%20trace%2C%20shifts%20divergence%20down%2C%20logs%20it%2C%20and%20closes%20this%20issue."><img src="assets/btn_square.svg" height="64" alt="Inject SQUARE probe: bandwidth" /></a>
+  <a href="https://github.com/Dark-Niket/Dark-Niket/issues/new?title=probe%7Cpulse&body=Press%20%22Submit%20new%20issue%22.%20The%20lab%20assistant%20%28a%20GitHub%20Action%29%20injects%20a%20pulse%20probe%20into%20the%20shared%20trace%2C%20shifts%20divergence%20up%2C%20logs%20it%2C%20and%20closes%20this%20issue."><img src="assets/btn_pulse.svg" height="64" alt="Inject PULSE probe: timing" /></a>
+  <a href="https://github.com/Dark-Niket/Dark-Niket/issues/new?title=probe%7Cglitch&body=Press%20%22Submit%20new%20issue%22.%20The%20lab%20assistant%20%28a%20GitHub%20Action%29%20injects%20a%20glitch%20probe%20into%20the%20shared%20trace%2C%20shifts%20divergence%20seeded%20by%20the%20issue%20number%2C%20logs%20it%2C%20and%20closes%20this%20issue."><img src="assets/btn_glitch.svg" height="64" alt="Inject GLITCH probe: noise" /></a>
+  <br />
+  <a href="https://github.com/Dark-Niket/Dark-Niket/issues/new?title=probe%7Clock&body=Press%20%22Submit%20new%20issue%22.%20The%20lab%20assistant%20%28a%20GitHub%20Action%29%20pulls%20the%20shared%20divergence%20halfway%20back%20toward%20phase%20lock%20%281.000000%29%2C%20logs%20it%2C%20and%20closes%20this%20issue."><img src="assets/btn_lock.svg" height="64" alt="Pull divergence toward phase lock" /></a>
 </p>
 
 <!-- BENCH:START -->
+<p align="center"><img src="assets/divergence.svg?n=0" width="100%" alt="Shared divergence meter: 1.000000, 0 probes logged" /></p>
+
 <p align="center"><img src="assets/bench-trace.svg?n=0" width="100%" alt="Shared oscilloscope trace: STANDBY, 0 probes logged" /></p>
 
 | # | Probe | Observer | Issue | Time (UTC) |
@@ -59,9 +64,11 @@
 | — | *scope is idle — inject the first signal* | | | |
 <!-- BENCH:END -->
 
-<sub>Sine tests linearity · square tests bandwidth · pulse tests timing · glitch tests noise tolerance. The trace is deterministic from probe history. `calibrate` resets the scope and is restricted to the repo owner.</sub>
+<sub>Sine tests linearity and pulls divergence up · square tests bandwidth and pulls it down · pulse tests timing · glitch tests noise tolerance with a seeded shift · phase lock halves the distance to 1.000000. The trace and meter are deterministic from probe history. `calibrate` resets both and is restricted to the repo owner.</sub>
 
-## Recent Captures
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
+
+## 03 Signal Channels
 
 *The five most recently pushed public repositories. Every new repo or push is picked up automatically — no manual edits.*
 
@@ -79,40 +86,7 @@
 | CH5 | [**Python_code**](https://github.com/Dark-Niket/Python_code) | coding | Python | 1 | 2026-09-05 <sub>(3mo ago)</sub> |
 <!-- REPOS:END -->
 
-<details>
-<summary><b>Want instant refreshes from your own repos? Wire up the dispatch hook</b></summary>
-
-The profile workflow runs every 30 minutes and accepts `repository_dispatch` for immediate updates. Add this to any of your repos that should ping the profile on push, using a PAT with `repo` scope saved as `PROFILE_TOKEN`:
-
-```yaml
-      - name: Ping profile README
-        if: github.ref == 'refs/heads/main'
-        run: |
-          curl -sS -X POST \
-            -H "Accept: application/vnd.github+json" \
-            -H "Authorization: Bearer ${{ secrets.PROFILE_TOKEN }}" \
-            https://api.github.com/repos/Dark-Niket/Dark-Niket/dispatches \
-            -d '{"event_type":"refresh-readme"}'
-```
-
-> Forks, private repos and the profile repo itself are filtered out of the channel list. The generator lives in [`scripts/update_readme.py`](scripts/update_readme.py) and the schedule in [`.github/workflows/update-readme.yml`](.github/workflows/update-readme.yml).
-
-</details>
-
-## Spectrum Analyser
-
-*Language mix across public repositories — what the workbench is mostly built from.*
-
-<!-- LANGS:START -->
-```text
-TypeScript   ██████████                2 repos   40%
-C            █████                     1 repo    20%
-Dart         █████                     1 repo    20%
-Python       █████                     1 repo    20%
-```
-<!-- LANGS:END -->
-
-## Workbench Notes
+### Workbench Notes
 
 <details>
 <summary><b>HackMate · Dart / Flutter + Supabase</b></summary>
@@ -135,23 +109,46 @@ Turns vague client requests into structured project briefs: separates what the c
 
 </details>
 
-<sub>Older and newer builds rotate through the live channel list above.</sub>
+### Spectrum Analyser
 
-## Build Schematic
+*Language mix across public repositories — what the workbench is mostly built from.*
 
-```mermaid
-flowchart LR
-    Q((Curiosity)) --> R[Read the datasheet]
-    R --> S[Sketch the circuit]
-    S --> B[Build]
-    B --> M{Measure}
-    M -- matches spec --> P[Ship]
-    M -- smoke test --> D[Debug]
-    D --> B
-    P -. feedback .-> Q
+<!-- LANGS:START -->
+```text
+TypeScript   ██████████                2 repos   40%
+C            █████                     1 repo    20%
+Dart         █████                     1 repo    20%
+Python       █████                     1 repo    20%
+```
+<!-- LANGS:END -->
+
+<details>
+<summary><b>Want instant refreshes from your own repos? Wire up the dispatch hook</b></summary>
+
+The profile workflow runs every 30 minutes and accepts `repository_dispatch` for immediate updates. Add this to any of your repos that should ping the profile on push, using a PAT with `repo` scope saved as `PROFILE_TOKEN`:
+
+```yaml
+      - name: Ping profile README
+        if: github.ref == 'refs/heads/main'
+        run: |
+          curl -sS -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${{ secrets.PROFILE_TOKEN }}" \
+            https://api.github.com/repos/Dark-Niket/Dark-Niket/dispatches \
+            -d '{"event_type":"refresh-readme"}'
 ```
 
-## Component Bin
+> Forks, private repos and the profile repo itself are filtered out of the channel list. The generator lives in [`scripts/update_readme.py`](scripts/update_readme.py) and the schedule in [`.github/workflows/update-readme.yml`](.github/workflows/update-readme.yml).
+
+</details>
+
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
+
+## 04 Build Schematic
+
+<p align="center"><img src="assets/schematic.svg" width="100%" alt="Animated build loop: curiosity, datasheet, sketch, build, measure, ship and debug with a feedback path" /></p>
+
+### Component Bin
 
 ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-14354C?style=flat-square&logo=python&logoColor=white)
@@ -164,7 +161,11 @@ flowchart LR
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 
-## Lab Rules
+### Item Box
+
+<p align="center"><img src="assets/inventory.svg" width="100%" alt="Item box grouping equipment and skills into analog, digital, runtime and field slots" /></p>
+
+### Lab Rules
 
 > **Measure before you theorise.** A guess with a multimeter beats a clean argument with no data.
 
@@ -172,7 +173,9 @@ flowchart LR
 
 > **Ship the small thing that works.** A running prototype teaches more than a flawless architecture diagram.
 
-## Debug Lab
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
+
+## 05 Debug Lab
 
 *An interactive bench exercise from the ECE lab. The board powers up, but the sensor reads zero. Pick your next move; wrong paths teach too.*
 
@@ -225,7 +228,9 @@ flowchart LR
 </ul>
 </details>
 
-## Telemetry
+<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
+
+## 06 Telemetry
 
 <p align="center">
   <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Dark-Niket&theme=great_gatsby" width="49%" alt="GitHub statistics" />
@@ -237,7 +242,7 @@ flowchart LR
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com/?user=Dark-Niket&background=07110D&border=2B5C45&stroke=2B5C45&ring=39FF88&fire=FFC857&currStreakNum=E8FFF1&sideNums=E8FFF1&currStreakLabel=39FF88&sideLabels=8FD9AE&dates=5D8A72&border_radius=12" width="60%" alt="Contribution streak" />
+  <img src="https://streak-stats.demolab.com/?user=Dark-Niket&background=05080F&border=0F5C38&stroke=0F5C38&ring=39FF88&fire=FF9B42&currStreakNum=EAF6F0&sideNums=EAF6F0&currStreakLabel=39FF88&sideLabels=8BA0B8&dates=4E647C&border_radius=12" width="60%" alt="Contribution streak" />
 </p>
 
 <p align="center">
@@ -247,4 +252,6 @@ flowchart LR
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
-<p align="center"><img src="assets/footer.svg" width="100%" alt="while (alive) { learn(); build(); debug(); } — @Dark-Niket, NB-ECE" /></p>
+<p align="center"><img src="assets/footer.svg" width="100%" alt="while (alive) { measure(); build(); debug(); } — @Dark-Niket, NB-ECE" /></p>
+
+<sub>Theme &amp; motion system: [PHASELOCK v1.0](DESIGN.md) · tokens in [`design/tokens.json`](design/tokens.json) · generated by [`scripts/build_design.py`](scripts/build_design.py). All SVG motion respects `prefers-reduced-motion`.</sub>
