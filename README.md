@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="https://github.com/Dark-Niket"><img src="assets/nav_01.svg" height="46" alt="01 Dossier" /></a>
-  <a href="https://github.com/Dark-Niket/Dark-Niket/issues"><img src="assets/nav_02.svg" height="46" alt="02 Signal Bench" /></a>
+  <a href="https://github.com/Dark-Niket"><img src="assets/nav_02.svg" height="46" alt="02 Signal Bench" /></a>
   <a href="https://github.com/Dark-Niket?tab=repositories"><img src="assets/nav_03.svg" height="46" alt="03 Channels" /></a>
   <br />
   <a href="DESIGN.md"><img src="assets/nav_04.svg" height="46" alt="04 Schematic" /></a>
@@ -33,15 +33,6 @@
 <p align="center"><img src="assets/worldlines.svg" width="100%" alt="Alpha and beta worldlines converging at phase lock" /></p>
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
-
-<p align="center">
-  <a href="https://github.com/Dark-Niket/Dark-Niket/issues/new?title=probe%7Csine&body=Press%20%22Submit%20new%20issue%22.%20The%20lab%20assistant%20%28a%20GitHub%20Action%29%20injects%20a%20sine%20probe%20into%20the%20shared%20trace%2C%20shifts%20divergence%20up%2C%20logs%20it%2C%20and%20closes%20this%20issue."><img src="assets/btn_sine.svg" height="64" alt="Inject SINE probe" /></a>
-  <a href="https://github.com/Dark-Niket/Dark-Niket/issues/new?title=probe%7Csquare&body=Press%20%22Submit%20new%20issue%22.%20The%20lab%20assistant%20%28a%20GitHub%20Action%29%20injects%20a%20square%20probe%20into%20the%20shared%20trace%2C%20shifts%20divergence%20down%2C%20logs%20it%2C%20and%20closes%20this%20issue."><img src="assets/btn_square.svg" height="64" alt="Inject SQUARE probe" /></a>
-  <a href="https://github.com/Dark-Niket/Dark-Niket/issues/new?title=probe%7Cpulse&body=Press%20%22Submit%20new%20issue%22.%20The%20lab%20assistant%20%28a%20GitHub%20Action%29%20injects%20a%20pulse%20probe%20into%20the%20shared%20trace%2C%20shifts%20divergence%20up%2C%20logs%20it%2C%20and%20closes%20this%20issue."><img src="assets/btn_pulse.svg" height="64" alt="Inject PULSE probe" /></a>
-  <a href="https://github.com/Dark-Niket/Dark-Niket/issues/new?title=probe%7Cglitch&body=Press%20%22Submit%20new%20issue%22.%20The%20lab%20assistant%20%28a%20GitHub%20Action%29%20injects%20a%20glitch%20probe%20into%20the%20shared%20trace%2C%20shifts%20divergence%20seeded%20by%20the%20issue%20number%2C%20logs%20it%2C%20and%20closes%20this%20issue."><img src="assets/btn_glitch.svg" height="64" alt="Inject GLITCH probe" /></a>
-  <br />
-  <a href="https://github.com/Dark-Niket/Dark-Niket/issues/new?title=probe%7Clock&body=Press%20%22Submit%20new%20issue%22.%20The%20lab%20assistant%20%28a%20GitHub%20Action%29%20pulls%20the%20shared%20divergence%20halfway%20back%20toward%20phase%20lock%20%281.000000%29%2C%20logs%20it%2C%20and%20closes%20this%20issue."><img src="assets/btn_lock.svg" height="64" alt="Pull divergence toward phase lock" /></a>
-</p>
 
 <!-- BENCH:START -->
 <p align="center"><img src="assets/divergence.svg?n=0&amp;v=2" width="100%" alt="Shared divergence meter: 1.000000, 0 probes logged" /></p>
