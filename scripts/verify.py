@@ -1,6 +1,7 @@
-"""Verify README integrity, SVG validity, token freshness and Python syntax."""
+"""Verify README integrity, zero-text policy, SVG validity, tokens and Python syntax."""
 from __future__ import annotations
 
+import json
 import py_compile
 import re
 import sys
@@ -12,6 +13,7 @@ import build_design  # noqa: E402
 from design_tokens import ROOT  # noqa: E402
 
 README = ROOT / "README.md"
+STATE = ROOT / "bench" / "state.json"
 MARKERS = ("BENCH", "CAPTURE", "REPOS", "LANGS")
 errors: list[str] = []
 
@@ -23,16 +25,19 @@ def check_markers(doc: str) -> None:
             errors.append(f"README markers for {tag} missing, duplicated or out of order")
 
 
+def check_zero_text(doc: str) -> None:
+    stripped = re.sub(r"<!--.*?-->", "", doc, flags=re.S)
+    stripped = re.sub(r"<[^>]+>", "", stripped, flags=re.S)
+    if stripped.strip():
+        sample = stripped.strip()[:120].replace("\n", " ")
+        errors.append(f"README must contain no plain text, found: {sample!r}")
+
+
 def check_links(doc: str) -> None:
-    headings = {re.sub(r"[^a-z0-9 -]", "", line.lstrip("#").lower()).replace(" ", "-")
-                for line in doc.splitlines() if line.startswith("## ")}
-    for anchor in re.findall(r"\]\(#([^)]+)\)", doc):
-        if anchor not in headings:
-            errors.append(f"Broken in-page anchor: #{anchor}")
     for src in re.findall(r'(?:src="|href=")(assets/[^"?#]+)', doc):
         if not (ROOT / src).exists():
             errors.append(f"Missing asset referenced in README: {src}")
-    for link in re.findall(r"\]\((?!https?://|#|mailto:)([^)]+)\)", doc):
+    for link in re.findall(r'href="(?!https?://|#|mailto:|assets/)([^"]+)"', doc):
         if not (ROOT / link).exists():
             errors.append(f"Missing local link target: {link}")
 
@@ -56,6 +61,16 @@ def check_svgs() -> None:
             errors.append(f"Unresolved token path in {path.name}")
 
 
+def check_state() -> None:
+    if not STATE.exists():
+        errors.append("Missing bench/state.json")
+        return
+    try:
+        json.loads(STATE.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        errors.append(f"Invalid JSON in bench/state.json: {exc}")
+
+
 def check_python() -> None:
     for path in sorted((ROOT / "scripts").glob("*.py")):
         py_compile.compile(str(path), doraise=True)
@@ -64,11 +79,12 @@ def check_python() -> None:
 def main() -> None:
     doc = README.read_text(encoding="utf-8")
     check_markers(doc)
+    check_zero_text(doc)
     check_links(doc)
     check_svgs()
+    check_state()
     check_python()
 
-    # Ensure generated design-system artifacts match tokens.json
     build_design.CHECK_ONLY = True
     stale = build_design.main()
     for rel in stale:
@@ -79,7 +95,7 @@ def main() -> None:
         for err in errors:
             print("  - " + err)
         raise SystemExit(1)
-    print("Verification passed: markers, links, SVGs, Python syntax and design tokens.")
+    print("Verification passed: markers, zero-text policy, links, SVGs, state, Python syntax and design tokens.")
 
 
 if __name__ == "__main__":

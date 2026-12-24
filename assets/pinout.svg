@@ -24,7 +24,7 @@
 <defs>
 <pattern id="pindots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#7CFFB2" opacity="0.045"/></pattern>
 <pattern id="pinscan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#FFFFFF" opacity="0.018"/></pattern>
-<pattern id="pinmesh" width="7" height="12.124" patternUnits="userSpaceOnUse"><path d="M0,0 L3.5,2.02 L3.5,6.06 L0,8.08 M3.5,6.06 L7,8.08 M7,0 L3.5,2.02" fill="none" stroke="#D89A63" width=".45" stroke-width=".45" opacity=".55"/></pattern>
+<pattern id="pinmesh" width="7" height="12.124" patternUnits="userSpaceOnUse"><path d="M0,0 L3.5,2.02 L3.5,6.06 L0,8.08 M3.5,6.06 L7,8.08 M7,0 L3.5,2.02" fill="none" stroke="#D89A63" stroke-width=".45" opacity=".55"/></pattern>
 <pattern id="pingrid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#163527"/></pattern>
 <radialGradient id="pinvig" cx="50%" cy="45%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".45"/></radialGradient>
 <radialGradient id="pinember" cx="50%" cy="35%" r="65%"><stop offset="0" stop-color="#FF9B42" stop-opacity=".16"/><stop offset="100%" stop-color="#FF9B42" stop-opacity="0"/></radialGradient>

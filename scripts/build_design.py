@@ -61,7 +61,7 @@ def common_defs(seed: str = "") -> str:
     return f"""
 <pattern id="{p}dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="{c('component.hero.grid')}" opacity="{c('component.hero.grid.opacity')}"/></pattern>
 <pattern id="{p}scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="{c('component.hero.scanline')}" opacity="{c('component.hero.scanline.opacity')}"/></pattern>
-<pattern id="{p}mesh" width="7" height="12.124" patternUnits="userSpaceOnUse"><path d="M0,0 L3.5,2.02 L3.5,6.06 L0,8.08 M3.5,6.06 L7,8.08 M7,0 L3.5,2.02" fill="none" stroke="{c('component.meter.mesh')}" width=".45" stroke-width=".45" opacity=".55"/></pattern>
+<pattern id="{p}mesh" width="7" height="12.124" patternUnits="userSpaceOnUse"><path d="M0,0 L3.5,2.02 L3.5,6.06 L0,8.08 M3.5,6.06 L7,8.08 M7,0 L3.5,2.02" fill="none" stroke="{c('component.meter.mesh')}" stroke-width=".45" opacity=".55"/></pattern>
 <pattern id="{p}grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="{c('component.trace.grid')}"/></pattern>
 <radialGradient id="{p}vig" cx="50%" cy="45%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".45"/></radialGradient>
 <radialGradient id="{p}ember" cx="50%" cy="35%" r="65%"><stop offset="0" stop-color="{c('component.meter.filament')}" stop-opacity=".16"/><stop offset="100%" stop-color="{c('component.meter.filament')}" stop-opacity="0"/></radialGradient>
