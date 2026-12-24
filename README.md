@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/Dark-Niket"><img src="assets/hero.svg" width="100%" alt="PhaseLock divergence meter above Niket Basu" /></a>
+  <a href="https://github.com/Dark-Niket"><img src="assets/hero.svg?v=2" width="100%" alt="PhaseLock divergence meter above Niket Basu" /></a>
 </p>
 
 <p align="center">
