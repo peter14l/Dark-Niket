@@ -35,7 +35,6 @@
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 <!-- BENCH:START -->
-<p align="center"><img src="assets/divergence.svg?n=0&amp;v=2" width="100%" alt="Shared divergence meter: 1.000000, 0 probes logged" /></p>
 <p align="center"><img src="assets/bench-trace.svg?n=0" width="100%" alt="Shared oscilloscope trace: STANDBY, 0 probes logged" /></p>
 <!-- BENCH:END -->
 
@@ -85,6 +84,10 @@
 
 <p align="center">
   <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Dark-Niket&theme=great_gatsby" width="100%" alt="Contribution profile details" />
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Dark-Niket/Dark-Niket/output/snake-phaselock.svg" width="100%" alt="Contribution snake" />
 </p>
 
 <p align="center">

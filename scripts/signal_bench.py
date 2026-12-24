@@ -263,12 +263,10 @@ def divergence_from_log(log: list[dict]) -> float:
 
 
 def render_block(count: int, value: float, kind: str) -> str:
-    return "\n".join([
-        f'<p align="center"><img src="assets/divergence.svg?n={count}&amp;v=2" width="100%" '
-        f'alt="Shared divergence meter: {value:.6f}, {count} probes logged" /></p>',
+    return (
         f'<p align="center"><img src="assets/bench-trace.svg?n={count}" width="100%" '
-        f'alt="Shared oscilloscope trace: {kind.upper() if count else "STANDBY"}, {count} probes logged" /></p>',
-    ])
+        f'alt="Shared oscilloscope trace: {kind.upper() if count else "STANDBY"}, {count} probes logged" /></p>'
+    )
 
 
 def replace_bench_block(doc: str, block: str) -> str:
