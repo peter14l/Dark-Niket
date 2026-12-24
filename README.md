@@ -93,11 +93,7 @@
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com/?user=Dark-Niket&background=05080F&border=0F5C38&stroke=0F5C38&ring=39FF88&fire=FF9B42&currStreakNum=EAF6F0&sideNums=EAF6F0&currStreakLabel=39FF88&sideLabels=8BA0B8&dates=4E647C&border_radius=12" width="60%" alt="Contribution streak" />
-</p>
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Dark-Niket&bg_color=05080F&color=8BA0B8&line=39FF88&point=FF9B42&area=true&area_color=39FF88&title_color=FF9B42&hide_border=true&radius=12&custom_title=SIGNAL+LOG+%C2%B7+CONTRIBUTIONS" width="100%" alt="Contribution activity graph" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Dark-Niket&theme=great_gatsby" width="100%" alt="Contribution profile details" />
 </p>
 
 <p align="center">
