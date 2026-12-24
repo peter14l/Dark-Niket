@@ -133,8 +133,6 @@ def build_hero() -> str:
   <g transform="translate(968 34)"><g class="drift-rev" stroke="{c('semantic.accent.digital')}">{gear_paths(66, 59, 20)}</g></g>
 </g>
 """
-    wave = ("M40 240 C120 240 140 198 210 198 S280 282 350 282 S420 198 490 198 "
-            "S560 282 630 282 S700 198 770 198 S840 282 910 282 S960 240 960 240")
     body = f"""
 {panel_base(p, w, h)}
 <ellipse cx="500" cy="140" rx="430" ry="185" fill="url(#{p}ember)"/>
@@ -144,8 +142,6 @@ def build_hero() -> str:
 <text x="960" y="36" text-anchor="end" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="{c('component.panel.dim')}">NB-ECE / WORLDLINE 01</text>
 {gears}
 {tubes}
-<path d="{wave}" fill="none" stroke="{c('component.hero.wave')}" stroke-width="10" opacity=".07" filter="url(#{p}line)"/>
-<path class="sweep" pathLength="1400" d="{wave}" fill="none" stroke="{c('component.hero.wave')}" stroke-width="2" opacity=".75" filter="url(#{p}line)"/>
 <text x="500" y="298" font-size="44" font-weight="800" fill="url(#hname)" text-anchor="middle" letter-spacing="10" filter="url(#{p}soft)">NIKET BASU</text>
 <rect x="290" y="316" width="420" height="1" fill="{c('component.hero.rule')}" opacity=".38"/>
 <g transform="translate(500 316.5) rotate(45)"><rect x="-3.5" y="-3.5" width="7" height="7" fill="{c('component.hero.rule')}"/></g>

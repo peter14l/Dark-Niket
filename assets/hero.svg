@@ -164,8 +164,6 @@
 <path d="M845.00,100.4 L845.00,188" stroke="#fff" stroke-opacity=".1" stroke-width="3.6" stroke-linecap="round"/>
 <path d="M865.0,70 Q869.0,61 873.0,70" fill="#0A0812" stroke="#FFE0B0" stroke-opacity=".25" stroke-width="1"/>
 </g>
-<path d="M40 240 C120 240 140 198 210 198 S280 282 350 282 S420 198 490 198 S560 282 630 282 S700 198 770 198 S840 282 910 282 S960 240 960 240" fill="none" stroke="#39FF88" stroke-width="10" opacity=".07" filter="url(#hline)"/>
-<path class="sweep" pathLength="1400" d="M40 240 C120 240 140 198 210 198 S280 282 350 282 S420 198 490 198 S560 282 630 282 S700 198 770 198 S840 282 910 282 S960 240 960 240" fill="none" stroke="#39FF88" stroke-width="2" opacity=".75" filter="url(#hline)"/>
 <text x="500" y="298" font-size="44" font-weight="800" fill="url(#hname)" text-anchor="middle" letter-spacing="10" filter="url(#hsoft)">NIKET BASU</text>
 <rect x="290" y="316" width="420" height="1" fill="#FF9B42" opacity=".38"/>
 <g transform="translate(500 316.5) rotate(45)"><rect x="-3.5" y="-3.5" width="7" height="7" fill="#FF9B42"/></g>
